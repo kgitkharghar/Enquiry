@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>KGIT Enquiry</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#F4C430 50%,#0B1C3D 50%);
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+}
+
+.container{
+background:white;
+width:100%;
+max-width:420px;
+border-radius:25px;
+padding:25px;
+box-shadow:0 20px 40px rgba(0,0,0,0.2);
+}
+
+.logo{
+text-align:center;
+margin-bottom:10px;
+}
+
+.logo img{
+width:65px;
+margin-bottom:5px;
+}
+
+.logo h2{
+font-size:16px;
+color:#0B1C3D;
+}
+
+h1{
+text-align:center;
+margin:15px 0;
+color:#0B1C3D;
+font-size:20px;
+}
+
+input,select{
+width:100%;
+padding:12px;
+border:none;
+border-bottom:1px solid #ccc;
+margin-bottom:18px;
+font-size:14px;
+outline:none;
+background:#f2f4f8;
+}
+
+input:focus,select:focus{
+border-bottom:2px solid #F4C430;
+background:white;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:#0B1C3D;
+color:white;
+font-weight:bold;
+font-size:15px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#F4C430;
+color:#0B1C3D;
+}
+
+.success{
+display:none;
+text-align:center;
+}
+
+.success h2{
+margin:15px 0;
+color:#0B1C3D;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="formSection">
+
+<div class="logo">
+<img src="https://blogger.googleusercontent.com/img/a/AVvXsEjQU0Cm6-PtEyHqZ_Nnk2CdzRbz6qZ8Rn9a-ngYaauXS3CPayUId6T_iAlQSHMcT9j_W82QXCM-onv6ngT27TKuAFM3zrYNKaCqOI3xlHX0KETon9C8k7Qgw4M0ZqmFJcTawomVLyTEoVu72Pohe9nuIxUA4BKYiP8SNkEaLitoctr6W-9xoeaqHqefv0_1">
+<h2>KGIT COMPUTER ACADEMY</h2>
+</div>
+
+<h1>Enquiry Form</h1>
+
+<form id="enquiryForm">
+
+<input type="text" name="name" placeholder="Full Name" required>
+
+<input type="email" name="email" placeholder="Email Address" required>
+
+<input type="tel" name="phone" placeholder="Phone Number" required pattern="[0-9]{10}">
+
+<input type="text" name="education" placeholder="Education (e.g. BSc IT, 12th Commerce)" required>
+
+<select id="category" required>
+
+<option value="">Select Course Category</option>
+
+<option value="MS-CIT">MS-CIT</option>
+<option value="Programming">Programming & Development</option>
+<option value="Accounting">Accounting</option>
+<option value="Office">Office Skills</option>
+<option value="Other">Other Courses</option>
+
+</select>
+
+<select name="course" id="course" required>
+
+<option value="">Select Course</option>
+
+</select>
+
+<button type="submit">Submit Enquiry</button>
+
+</form>
+
+</div>
+
+<div class="success" id="successSection">
+
+<h2>Thank You</h2>
+<p>Your enquiry has been received.</p>
+
+<button onclick="location.reload()">Submit Another</button>
+
+</div>
+
+</div>
+
+<script>
+
+/* COURSE DROPDOWN */
+
+const courses={
+"MS-CIT":["MS-CIT"],
+"Programming":["C","C++","C#","Python","PHP","Java","Scratch","Full Stack Development","Web Development Using Java"],
+"Accounting":["Tally Prime with GST","Advanced Excel"],
+"Office":["Data Entry and Management","MS Office with AI","English Typing","Marathi Typing"],
+"Other":["Data Analysis","Graphic Designing using Canva","Software Testing","Social Media Marketing","Database Management"]
+};
+
+const categoryDropdown=document.getElementById("category");
+const courseDropdown=document.getElementById("course");
+
+categoryDropdown.addEventListener("change",function(){
+
+const selected=this.value;
+
+courseDropdown.innerHTML='<option value="">Select Course</option>';
+
+if(courses[selected]){
+
+courses[selected].forEach(function(course){
+
+const option=document.createElement("option");
+
+option.value=course;
+option.textContent=course;
+
+courseDropdown.appendChild(option);
+
+});
+
+}
+
+});
+
+
+/* COURSE MESSAGE TEMPLATES */
+
+const courseTemplates={
+
+"MS-CIT":{
+mailType:"MS-CIT",
+whatsapp:(name, course, education, phone)=>`Hi KGIT Team ✨
+
+I recently visited your institute and I'm interested in the 📚 ${course} course.
+
+Here are my details:
+
+🙎🏻 Name: ${name}
+🎓 Education: ${education}
+📱 Phone: ${phone} 
+
+I also came across your ${course} demo link 👇
+https://eranx.mkcl.org/learner/login
+
+I also understand that you offer courses in MS-CIT, Accounting, Programming, Designing, and other skill-based programs.
+
+Kindly guide me regarding admission and batches. `
+
+},
+
+"C":{
+  mailType:"C",
+whatsapp:(name, course, education, phone)=>`Hi KGIT Team ✨
+
+I recently visited your institute and I'm interested in the 📚 ${course} course.
+
+Here are my details:
+
+🙎🏻 Name: ${name}
+🎓 Education: ${education}
+📱 Phone: ${phone} 
+
+I also came across your ${course} demo link 👇
+https://eranx.mkcl.org/learner/login
+
+I also understand that you offer courses in MS-CIT, Accounting, Programming, Designing, and other skill-based programs.
+
+Kindly guide me regarding admission and batches. `
+
+},
+
+
+"C++":{
+  mailType:"C++",
+whatsapp:(name, course, education, phone)=>`Hi KGIT Team ✨
+
+I recently visited your institute and I'm interested in the 📚 ${course} course.
+
+Here are my details:
+
+🙎🏻 Name: ${name}
+🎓 Education: ${education}
+📱 Phone: ${phone} 
+
+I also came across your ${course} demo link 👇
+https://eranx.mkcl.org/learner/login
+
+I also understand that you offer courses in MS-CIT, Accounting, Programming, Designing, and other skill-based programs.
+
+Kindly guide me regarding admission and batches. `
+
+},
+
+
+"C#":{
+  mailType:"C#",
+whatsapp:(name, course, education, phone)=>`Hi KGIT Team ✨
+
+I recently visited your institute and I'm interested in the 📚 ${course} course.
+
+Here are my details:
+
+🙎🏻 Name: ${name}
+🎓 Education: ${education}
+📱 Phone: ${phone} 
+
+I also came across your ${course} demo link 👇
+https://eranx.mkcl.org/learner/login
+
+I also understand that you offer courses in MS-CIT, Accounting, Programming, Designing, and other skill-based programs.
+
+Kindly guide me regarding admission and batches. `
+
+},
+
+
+"Python":{
+  mailType:"Python",
+whatsapp:(name, course, education, phone)=>`Hi KGIT Team ✨
+
+I recently visited your institute and I'm interested in the 📚 ${course} course.
+
+Here are my details:
+
+🙎🏻 Name: ${name}
+🎓 Education: ${education}
+📱 Phone: ${phone} 
+
+I also came across your ${course} demo link 👇
+https://eranx.mkcl.org/learner/login
+
+I also understand that you offer courses in MS-CIT, Accounting, Programming, Designing, and other skill-based programs.
+
+Kindly guide me regarding admission and batches. `
+
+},
+
+
+"PHP":{
+  mailType:"PHP",
+whatsapp:(name, course, education, phone)=>`Hi KGIT Team ✨
+
+I recently visited your institute and I'm interested in the 📚 ${course} course.
+
+Here are my details:
+
+🙎🏻 Name: ${name}
+🎓 Education: ${education}
+📱 Phone: ${phone} 
+
+I also came across your ${course} demo link 👇
+https://eranx.mkcl.org/learner/login
+
+I also understand that you offer courses in MS-CIT, Accounting, Programming, Designing, and other skill-based programs.
+
+Kindly guide me regarding admission and batches. `
+
+},
+
+
+"Java":{
+  mailType:"Java",
+whatsapp:(name, course, education, phone)=>`Hi KGIT Team ✨
+
+I recently visited your institute and I'm interested in the 📚 ${course} course.
+
+Here are my details:
+
+🙎🏻 Name: ${name}
+🎓 Education: ${education}
+📱 Phone: ${phone} 
+
+I also came across your ${course} demo link 👇
+https://eranx.mkcl.org/learner/login
+
+I also understand that you offer courses in MS-CIT, Accounting, Programming, Designing, and other skill-based programs.
+
+Kindly guide me regarding admission and batches. `
+
+},
+
+
+"Scratch":{
+  mailType:"Scratch",
+whatsapp:(name, course, education, phone)=>`Hi KGIT Team ✨
+
+I recently visited your institute and I'm interested in the 📚 ${course} course.
+
+Here are my details:
+
+🙎🏻 Name: ${name}
+🎓 Education: ${education}
+📱 Phone: ${phone} 
+
+I also came across your ${course} demo link 👇
+https://eranx.mkcl.org/learner/login
+
+I also understand that you offer courses in MS-CIT, Accounting, Programming, Designing, and other skill-based programs.
+
+Kindly guide me regarding admission and batches. `
+
+},
+
+
+
+"Full Stack Development":{
+mailType:"Full Stack Development",
+whatsapp:(name, course, education, phone)=>`Hi KGIT Team ✨
+
+I recently visited your institute and I'm interested in the 📚 ${course} course.
+
+Here are my details:
+
+🙎🏻 Name: ${name}
+🎓 Education: ${education}
+📱 Phone: ${phone} 
+
+I also came across your ${course} demo link 👇
+https://eranx.mkcl.org/learner/login
+
+I also understand that you offer courses in MS-CIT, Accounting, Programming, Designing, and other skill-based programs.
+
+Kindly guide me regarding admission and batches. `
+
+},
+
+
+"Web Development Using Java":{
+mailType:"Web Development Using Java",
+whatsapp:(name, course, education, phone)=>`Hi KGIT Team ✨
+
+I recently visited your institute and I'm interested in the 📚 ${course} course.
+
+Here are my details:
+
+🙎🏻 Name: ${name}
+🎓 Education: ${education}
+📱 Phone: ${phone} 
+
+I also came across your ${course} demo link 👇
+https://eranx.mkcl.org/learner/login
+
+I also understand that you offer courses in MS-CIT, Accounting, Programming, Designing, and other skill-based programs.
+
+Kindly guide me regarding admission and batches. `
+
+},
+
+
+"Tally Prime with GST":{
+mailType:"Tally Prime with GST",
+whatsapp:(name, course, education, phone)=>`Hi KGIT Team ✨
+
+I recently visited your institute and I'm interested in the 📚 ${course} course.
+
+Here are my details:
+
+🙎🏻 Name: ${name}
+🎓 Education: ${education}
+📱 Phone: ${phone} 
+
+I also came across your ${course} demo link 👇
+https://eranx.mkcl.org/learner/login
+
+I also understand that you offer courses in MS-CIT, Accounting, Programming, Designing, and other skill-based programs.
+
+Kindly guide me regarding admission and batches. `
+
+},
+
+
+
+"Advanced Excel":{
+mailType:"MSCIT",
+whatsapp:(name, course, education, phone)=>`Hi KGIT Team ✨
+
+I recently visited your institute and I'm interested in the 📚 ${course} course.
+
+Here are my details:
+
+🙎🏻 Name: ${name}
+🎓 Education: ${education}
+📱 Phone: ${phone} 
+
+I also came across your ${course} demo link 👇
+https://eranx.mkcl.org/learner/login
+
+I also understand that you offer courses in MS-CIT, Accounting, Programming, Designing, and other skill-based programs.
+
+Kindly guide me regarding admission and batches. `
+
+},
+
+
+"Data Entry and Management":{
+mailType:"Data Entry and Management",
+whatsapp:(name, course, education, phone)=>`Hi KGIT Team ✨
+
+I recently visited your institute and I'm interested in the 📚 ${course} course.
+
+Here are my details:
+
+🙎🏻 Name: ${name}
+🎓 Education: ${education}
+📱 Phone: ${phone} 
+
+I also came across your ${course} demo link 👇
+https://eranx.mkcl.org/learner/login
+
+I also understand that you offer courses in MS-CIT, Accounting, Programming, Designing, and other skill-based programs.
+
+Kindly guide me regarding admission and batches. `
+
+},
+
+
+
+"MS Office with AI":{
+mailType:"MS Office with AI",
+whatsapp:(name, course, education, phone)=>`Hi KGIT Team ✨
+
+I recently visited your institute and I'm interested in the 📚 ${course} course.
+
+Here are my details:
+
+🙎🏻 Name: ${name}
+🎓 Education: ${education}
+📱 Phone: ${phone} 
+
+I also came across your ${course} demo link 👇
+https://eranx.mkcl.org/learner/login
+
+I also understand that you offer courses in MS-CIT, Accounting, Programming, Designing, and other skill-based programs.
+
+Kindly guide me regarding admission and batches. `
+
+},
+
+
+
+"English Typing":{
+mailType:"English Typing",
+whatsapp:(name, course, education, phone)=>`Hi KGIT Team ✨
+
+I recently visited your institute and I'm interested in the 📚 ${course} course.
+
+Here are my details:
+
+🙎🏻 Name: ${name}
+🎓 Education: ${education}
+📱 Phone: ${phone} 
+
+I also came across your ${course} demo link 👇
+https://eranx.mkcl.org/learner/login
+
+I also understand that you offer courses in MS-CIT, Accounting, Programming, Designing, and other skill-based programs.
+
+Kindly guide me regarding admission and batches. `
+
+},
+
+
+
+"Marathi Typing":{
+mailType:"Marathi Typing",
+whatsapp:(name, course, education, phone)=>`Hi KGIT Team ✨
+
+I recently visited your institute and I'm interested in the 📚 ${course} course.
+
+Here are my details:
+
+🙎🏻 Name: ${name}
+🎓 Education: ${education}
+📱 Phone: ${phone} 
+
+I also came across your ${course} demo link 👇
+https://eranx.mkcl.org/learner/login
+
+I also understand that you offer courses in MS-CIT, Accounting, Programming, Designing, and other skill-based programs.
+
+Kindly guide me regarding admission and batches. `
+
+},
+
+
+
+"Data Analysis":{
+mailType:"Data Analysis",
+whatsapp:(name, course, education, phone)=>`Hi KGIT Team ✨
+
+I recently visited your institute and I'm interested in the 📚 ${course} course.
+
+Here are my details:
+
+🙎🏻 Name: ${name}
+🎓 Education: ${education}
+📱 Phone: ${phone} 
+
+I also came across your ${course} demo link 👇
+https://eranx.mkcl.org/learner/login
+
+I also understand that you offer courses in MS-CIT, Accounting, Programming, Designing, and other skill-based programs.
+
+Kindly guide me regarding admission and batches. `
+
+},
+
+
+
+"Graphic Designing Using Canva":{
+mailType:"Graphic Designing Using Canva",
+whatsapp:(name, course, education, phone)=>`Hi KGIT Team ✨
+
+I recently visited your institute and I'm interested in the 📚 ${course} course.
+
+Here are my details:
+
+🙎🏻 Name: ${name}
+🎓 Education: ${education}
+📱 Phone: ${phone} 
+
+I also came across your ${course} demo link 👇
+https://eranx.mkcl.org/learner/login
+
+I also understand that you offer courses in MS-CIT, Accounting, Programming, Designing, and other skill-based programs.
+
+Kindly guide me regarding admission and batches. `
+
+},
+
+
+"Software Testing":{
+mailType:"Software Testing",
+whatsapp:(name, course, education, phone)=>`Hi KGIT Team ✨
+
+I recently visited your institute and I'm interested in the 📚 ${course} course.
+
+Here are my details:
+
+🙎🏻 Name: ${name}
+🎓 Education: ${education}
+📱 Phone: ${phone} 
+
+I also came across your ${course} demo link 👇
+https://eranx.mkcl.org/learner/login
+
+I also understand that you offer courses in MS-CIT, Accounting, Programming, Designing, and other skill-based programs.
+
+Kindly guide me regarding admission and batches. `
+
+},
+
+"Social Media Marketing":{
+mailType:"Social Media Marketing",
+whatsapp:(name, course, education, phone)=>`Hi KGIT Team ✨
+
+I recently visited your institute and I'm interested in the 📚 ${course} course.
+
+Here are my details:
+
+🙎🏻 Name: ${name}
+🎓 Education: ${education}
+📱 Phone: ${phone} 
+
+I also came across your ${course} demo link 👇
+https://eranx.mkcl.org/learner/login
+
+I also understand that you offer courses in MS-CIT, Accounting, Programming, Designing, and other skill-based programs.
+
+Kindly guide me regarding admission and batches. `
+
+},
+
+
+"Database Management":{
+mailType:"Database Management",
+whatsapp:(name, course, education, phone)=>`Hi KGIT Team ✨
+
+I recently visited your institute and I'm interested in the 📚 ${course} course.
+
+Here are my details:
+
+🙎🏻 Name: ${name}
+🎓 Education: ${education}
+📱 Phone: ${phone} 
+
+I also came across your ${course} demo link 👇
+https://eranx.mkcl.org/learner/login
+
+I also understand that you offer courses in MS-CIT, Accounting, Programming, Designing, and other skill-based programs.
+
+Kindly guide me regarding admission and batches. `
+
+},
+
+};
+
+
+/* FORM SUBMIT */
+
+const scriptURL="https://script.google.com/macros/s/AKfycbyQRxqHYGuJgQuqg_v8ess7SXKdop4HrUWdORe4UIIN8LnfOYQn1Xw17f4xRtB21wBpcg/exec";
+
+document.getElementById("enquiryForm").addEventListener("submit", function(e){
+
+e.preventDefault();
+
+const form = this;
+
+/* SIMPLE MESSAGE (TEST FIRST) */
+const course = form.course.value;
+const template = courseTemplates[course];
+
+const message = template.whatsapp(
+  form.name.value,
+  form.course.value,
+  form.education.value,
+  form.phone.value
+);
+
+/* WHATSAPP */
+const url = "https://wa.me/919653223105?text=" + encodeURIComponent(message);
+
+/* OPEN WHATSAPP */
+window.open(url, "_blank");
+
+/* SEND DATA TO SHEET */
+fetch("https://script.google.com/macros/s/AKfycbyQRxqHYGuJgQuqg_v8ess7SXKdop4HrUWdORe4UIIN8LnfOYQn1Xw17f4xRtB21wBpcg/exec", {
+  method: "POST",
+  body: JSON.stringify({
+    name: form.name.value,
+    phone: form.phone.value,
+    email: form.email.value,
+    education: form.education.value,
+    course: form.course.value
+  })
+})
+.then(res => res.text())
+.then(data => console.log("Saved:", data))
+.catch(err => console.error("Error:", err));
+
+});
+
+</script>
+
+</body>
+</html>
+
